@@ -17,6 +17,7 @@ import { Route as BuilderNewRouteImport } from './routes/builder/new'
 import { Route as BuilderQuizIdRouteImport } from './routes/builder/$quizId'
 import { Route as BuilderQuizIdPreviewRouteImport } from './routes/builder/$quizId_.preview'
 import { Route as PlayQuizIdSessionAttemptIdRouteImport } from './routes/play/$quizId_.session.$attemptId'
+import { Route as PlayQuizIdResultsAttemptIdRouteImport } from './routes/play/$quizId_.results.$attemptId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -59,6 +60,12 @@ const PlayQuizIdSessionAttemptIdRoute =
     path: '/play/$quizId/session/$attemptId',
     getParentRoute: () => rootRouteImport,
   } as any)
+const PlayQuizIdResultsAttemptIdRoute =
+  PlayQuizIdResultsAttemptIdRouteImport.update({
+    id: '/play/$quizId_/results/$attemptId',
+    path: '/play/$quizId/results/$attemptId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -68,6 +75,7 @@ export interface FileRoutesByFullPath {
   '/builder/': typeof BuilderIndexRoute
   '/play/': typeof PlayIndexRoute
   '/builder/$quizId/preview': typeof BuilderQuizIdPreviewRoute
+  '/play/$quizId/results/$attemptId': typeof PlayQuizIdResultsAttemptIdRoute
   '/play/$quizId/session/$attemptId': typeof PlayQuizIdSessionAttemptIdRoute
 }
 export interface FileRoutesByTo {
@@ -78,6 +86,7 @@ export interface FileRoutesByTo {
   '/builder': typeof BuilderIndexRoute
   '/play': typeof PlayIndexRoute
   '/builder/$quizId/preview': typeof BuilderQuizIdPreviewRoute
+  '/play/$quizId/results/$attemptId': typeof PlayQuizIdResultsAttemptIdRoute
   '/play/$quizId/session/$attemptId': typeof PlayQuizIdSessionAttemptIdRoute
 }
 export interface FileRoutesById {
@@ -89,6 +98,7 @@ export interface FileRoutesById {
   '/builder/': typeof BuilderIndexRoute
   '/play/': typeof PlayIndexRoute
   '/builder/$quizId_/preview': typeof BuilderQuizIdPreviewRoute
+  '/play/$quizId_/results/$attemptId': typeof PlayQuizIdResultsAttemptIdRoute
   '/play/$quizId_/session/$attemptId': typeof PlayQuizIdSessionAttemptIdRoute
 }
 export interface FileRouteTypes {
@@ -101,6 +111,7 @@ export interface FileRouteTypes {
     | '/builder/'
     | '/play/'
     | '/builder/$quizId/preview'
+    | '/play/$quizId/results/$attemptId'
     | '/play/$quizId/session/$attemptId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -111,6 +122,7 @@ export interface FileRouteTypes {
     | '/builder'
     | '/play'
     | '/builder/$quizId/preview'
+    | '/play/$quizId/results/$attemptId'
     | '/play/$quizId/session/$attemptId'
   id:
     | '__root__'
@@ -121,6 +133,7 @@ export interface FileRouteTypes {
     | '/builder/'
     | '/play/'
     | '/builder/$quizId_/preview'
+    | '/play/$quizId_/results/$attemptId'
     | '/play/$quizId_/session/$attemptId'
   fileRoutesById: FileRoutesById
 }
@@ -132,6 +145,7 @@ export interface RootRouteChildren {
   BuilderIndexRoute: typeof BuilderIndexRoute
   PlayIndexRoute: typeof PlayIndexRoute
   BuilderQuizIdPreviewRoute: typeof BuilderQuizIdPreviewRoute
+  PlayQuizIdResultsAttemptIdRoute: typeof PlayQuizIdResultsAttemptIdRoute
   PlayQuizIdSessionAttemptIdRoute: typeof PlayQuizIdSessionAttemptIdRoute
 }
 
@@ -193,6 +207,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlayQuizIdSessionAttemptIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/play/$quizId_/results/$attemptId': {
+      id: '/play/$quizId_/results/$attemptId'
+      path: '/play/$quizId/results/$attemptId'
+      fullPath: '/play/$quizId/results/$attemptId'
+      preLoaderRoute: typeof PlayQuizIdResultsAttemptIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -204,6 +225,7 @@ const rootRouteChildren: RootRouteChildren = {
   BuilderIndexRoute: BuilderIndexRoute,
   PlayIndexRoute: PlayIndexRoute,
   BuilderQuizIdPreviewRoute: BuilderQuizIdPreviewRoute,
+  PlayQuizIdResultsAttemptIdRoute: PlayQuizIdResultsAttemptIdRoute,
   PlayQuizIdSessionAttemptIdRoute: PlayQuizIdSessionAttemptIdRoute,
 }
 export const routeTree = rootRouteImport

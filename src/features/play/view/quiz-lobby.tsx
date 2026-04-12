@@ -17,6 +17,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { AlertTriangle, BookOpen, Clock } from 'lucide-react';
 import { useStartAttempt } from '../hooks/use-start-attempt';
+import { useQuizSessionStore } from '../store/quiz-session.store';
 
 type QuizLobbyProps = {
   quizId: string;
@@ -26,6 +27,7 @@ export const QuizLobby = ({ quizId }: QuizLobbyProps) => {
   const navigate = useNavigate();
   const { data: quiz, isLoading } = useQuery(quizQueryOptions(Number(quizId)));
   const { mutate: startAttempt, isPending } = useStartAttempt();
+  const startSession = useQuizSessionStore((s) => s.startSession);
 
   if (isLoading) {
     return (
@@ -60,6 +62,7 @@ export const QuizLobby = ({ quizId }: QuizLobbyProps) => {
       { quizId: Number(quizId) },
       {
         onSuccess: (attempt: Attempt) => {
+          startSession(attempt);
           navigate({
             to: '/play/$quizId/session/$attemptId',
             params: { quizId: quizId, attemptId: String(attempt.id) },

@@ -8,7 +8,7 @@ export type McqDisplayQuestion = {
   type: 'mcq';
   prompt: string;
   options: string[];
-  correctAnswer: number;
+  correctAnswer?: number;
   position: number;
 };
 
@@ -16,7 +16,7 @@ export type ShortDisplayQuestion = {
   id: number;
   type: 'short';
   prompt: string;
-  correctAnswer: string;
+  correctAnswer?: string;
   position: number;
 };
 
@@ -32,17 +32,23 @@ export type DisplayQuestion =
   | ShortDisplayQuestion
   | CodeDisplayQuestion;
 
-interface QuestionDisplayProps {
+type QuestionDisplayProps = {
   question: DisplayQuestion;
   index: number;
   showAnswer?: boolean;
-}
+  value?: string;
+  onChange?: (value: string) => void;
+};
 
 export const QuestionDisplay = ({
   question,
   index,
   showAnswer = false,
+  value,
+  onChange,
 }: QuestionDisplayProps) => {
+  const noop = () => {};
+
   return (
     <Box>
       <Text
@@ -66,15 +72,26 @@ export const QuestionDisplay = ({
       {question.type === 'mcq' && (
         <McqQuestion
           question={question}
-          selectedIndex={0}
-          onSelect={() => {}}
+          selectedIndex={value !== undefined ? Number(value) : null}
+          onSelect={(i) => onChange?.(String(i)) ?? noop()}
+          showAnswer={showAnswer}
+          correctAnswer={question.correctAnswer}
         />
       )}
       {question.type === 'short' && (
-        <ShortQuestion value={''} onChange={() => {}} />
+        <ShortQuestion
+          value={value ?? ''}
+          onChange={onChange ?? noop}
+          showAnswer={showAnswer}
+          correctAnswer={question.correctAnswer}
+        />
       )}
       {question.type === 'code' && (
-        <CodeQuestion value={''} onChange={() => {}} />
+        <CodeQuestion
+          value={value ?? ''}
+          onChange={onChange ?? noop}
+          showAnswer={showAnswer}
+        />
       )}
     </Box>
   );

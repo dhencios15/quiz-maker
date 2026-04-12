@@ -1,3 +1,4 @@
+import { QuizSession } from '@/features/play/view/quiz-session';
 import { createFileRoute } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/play/$quizId_/session/$attemptId')({
@@ -6,9 +7,5 @@ export const Route = createFileRoute('/play/$quizId_/session/$attemptId')({
 
 function RouteComponent() {
   const { quizId, attemptId } = Route.useParams();
-  return (
-    <div>
-      Hello ${quizId} ${attemptId}!
-    </div>
-  );
+  return <QuizSession quizId={quizId} attemptId={attemptId} />;
 }
