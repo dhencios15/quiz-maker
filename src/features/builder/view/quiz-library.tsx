@@ -13,6 +13,7 @@ import {
 } from '@mantine/core';
 import { Link } from '@tanstack/react-router';
 import { BookOpen, PlusCircle } from 'lucide-react';
+import { QuizCard } from '../components/quiz-card';
 import {
   useQuizzes,
   type SortOrder,
@@ -129,8 +130,7 @@ export const QuizLibrary = () => {
       ) : (
         <SimpleGrid cols={{ base: 1, sm: 2, xl: 3 }} spacing="xl">
           {quizzes.map((quiz) => (
-            <div key={quiz.id}>{quiz.title}</div>
-            //   <QuizCard key={quiz.id} quiz={quiz} />
+            <QuizCard key={quiz.id} quiz={quiz} />
           ))}
         </SimpleGrid>
       )}
