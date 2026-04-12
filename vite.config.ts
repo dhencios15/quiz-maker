@@ -8,7 +8,7 @@ import tsconfigPaths from 'vite-tsconfig-paths';
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
-    tsconfigPaths({ projects: ['./tsconfig.json'] }),
+    tsconfigPaths({ projects: ['./tsconfig.app.json'] }),
     devtools(),
     tanstackRouter({
       target: 'react',
