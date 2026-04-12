@@ -1,3 +1,4 @@
+import { QuizLobby } from '@/features/play/view/quiz-lobby';
 import { createFileRoute } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/play/$quizId')({
@@ -5,5 +6,6 @@ export const Route = createFileRoute('/play/$quizId')({
 });
 
 function RouteComponent() {
-  return <div>Hello "/play/$quizId"!</div>;
+  const { quizId } = Route.useParams();
+  return <QuizLobby quizId={quizId} />;
 }

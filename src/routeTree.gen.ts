@@ -16,6 +16,7 @@ import { Route as PlayQuizIdRouteImport } from './routes/play/$quizId'
 import { Route as BuilderNewRouteImport } from './routes/builder/new'
 import { Route as BuilderQuizIdRouteImport } from './routes/builder/$quizId'
 import { Route as BuilderQuizIdPreviewRouteImport } from './routes/builder/$quizId_.preview'
+import { Route as PlayQuizIdSessionAttemptIdRouteImport } from './routes/play/$quizId_.session.$attemptId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,12 @@ const BuilderQuizIdPreviewRoute = BuilderQuizIdPreviewRouteImport.update({
   path: '/builder/$quizId/preview',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlayQuizIdSessionAttemptIdRoute =
+  PlayQuizIdSessionAttemptIdRouteImport.update({
+    id: '/play/$quizId_/session/$attemptId',
+    path: '/play/$quizId/session/$attemptId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +68,7 @@ export interface FileRoutesByFullPath {
   '/builder/': typeof BuilderIndexRoute
   '/play/': typeof PlayIndexRoute
   '/builder/$quizId/preview': typeof BuilderQuizIdPreviewRoute
+  '/play/$quizId/session/$attemptId': typeof PlayQuizIdSessionAttemptIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +78,7 @@ export interface FileRoutesByTo {
   '/builder': typeof BuilderIndexRoute
   '/play': typeof PlayIndexRoute
   '/builder/$quizId/preview': typeof BuilderQuizIdPreviewRoute
+  '/play/$quizId/session/$attemptId': typeof PlayQuizIdSessionAttemptIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +89,7 @@ export interface FileRoutesById {
   '/builder/': typeof BuilderIndexRoute
   '/play/': typeof PlayIndexRoute
   '/builder/$quizId_/preview': typeof BuilderQuizIdPreviewRoute
+  '/play/$quizId_/session/$attemptId': typeof PlayQuizIdSessionAttemptIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +101,7 @@ export interface FileRouteTypes {
     | '/builder/'
     | '/play/'
     | '/builder/$quizId/preview'
+    | '/play/$quizId/session/$attemptId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +111,7 @@ export interface FileRouteTypes {
     | '/builder'
     | '/play'
     | '/builder/$quizId/preview'
+    | '/play/$quizId/session/$attemptId'
   id:
     | '__root__'
     | '/'
@@ -109,6 +121,7 @@ export interface FileRouteTypes {
     | '/builder/'
     | '/play/'
     | '/builder/$quizId_/preview'
+    | '/play/$quizId_/session/$attemptId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +132,7 @@ export interface RootRouteChildren {
   BuilderIndexRoute: typeof BuilderIndexRoute
   PlayIndexRoute: typeof PlayIndexRoute
   BuilderQuizIdPreviewRoute: typeof BuilderQuizIdPreviewRoute
+  PlayQuizIdSessionAttemptIdRoute: typeof PlayQuizIdSessionAttemptIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +186,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BuilderQuizIdPreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/play/$quizId_/session/$attemptId': {
+      id: '/play/$quizId_/session/$attemptId'
+      path: '/play/$quizId/session/$attemptId'
+      fullPath: '/play/$quizId/session/$attemptId'
+      preLoaderRoute: typeof PlayQuizIdSessionAttemptIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +204,7 @@ const rootRouteChildren: RootRouteChildren = {
   BuilderIndexRoute: BuilderIndexRoute,
   PlayIndexRoute: PlayIndexRoute,
   BuilderQuizIdPreviewRoute: BuilderQuizIdPreviewRoute,
+  PlayQuizIdSessionAttemptIdRoute: PlayQuizIdSessionAttemptIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
