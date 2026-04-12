@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PlayIndexRouteImport } from './routes/play/index'
 import { Route as BuilderIndexRouteImport } from './routes/builder/index'
+import { Route as PlayQuizIdRouteImport } from './routes/play/$quizId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,33 +29,42 @@ const BuilderIndexRoute = BuilderIndexRouteImport.update({
   path: '/builder/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlayQuizIdRoute = PlayQuizIdRouteImport.update({
+  id: '/play/$quizId',
+  path: '/play/$quizId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/play/$quizId': typeof PlayQuizIdRoute
   '/builder/': typeof BuilderIndexRoute
   '/play/': typeof PlayIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/play/$quizId': typeof PlayQuizIdRoute
   '/builder': typeof BuilderIndexRoute
   '/play': typeof PlayIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/play/$quizId': typeof PlayQuizIdRoute
   '/builder/': typeof BuilderIndexRoute
   '/play/': typeof PlayIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/builder/' | '/play/'
+  fullPaths: '/' | '/play/$quizId' | '/builder/' | '/play/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/builder' | '/play'
-  id: '__root__' | '/' | '/builder/' | '/play/'
+  to: '/' | '/play/$quizId' | '/builder' | '/play'
+  id: '__root__' | '/' | '/play/$quizId' | '/builder/' | '/play/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PlayQuizIdRoute: typeof PlayQuizIdRoute
   BuilderIndexRoute: typeof BuilderIndexRoute
   PlayIndexRoute: typeof PlayIndexRoute
 }
@@ -82,11 +92,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BuilderIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/play/$quizId': {
+      id: '/play/$quizId'
+      path: '/play/$quizId'
+      fullPath: '/play/$quizId'
+      preLoaderRoute: typeof PlayQuizIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PlayQuizIdRoute: PlayQuizIdRoute,
   BuilderIndexRoute: BuilderIndexRoute,
   PlayIndexRoute: PlayIndexRoute,
 }
