@@ -1,6 +1,7 @@
 import type { QuizWithQuestions } from '@/types/quiz';
-import { Container, Tabs, Text } from '@mantine/core';
+import { Container, Tabs } from '@mantine/core';
 import { QuizDetailForm } from './quiz-detail-form';
+import { QuizQuestions } from './quiz-questions';
 
 type QuizDetailTabsProps = {
   quiz: QuizWithQuestions;
@@ -45,8 +46,7 @@ export const QuizDetailTabs = ({ quiz }: QuizDetailTabsProps) => {
         </Container>
       </Tabs.Panel>
       <Tabs.Panel value="questions" pt="md">
-        <Text>Questions</Text>
-        {/* <QuizQuestionsSection quizId={quiz.id} questions={quiz.questions} /> */}
+        <QuizQuestions quizId={quiz.id} questions={quiz.questions} />
       </Tabs.Panel>
     </Tabs>
   );
