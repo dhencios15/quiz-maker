@@ -1,4 +1,5 @@
 import type { Quiz } from '@/types/quiz';
+import { toMinute } from '@/utils/time-convert';
 import {
   Badge,
   Button,
@@ -26,6 +27,11 @@ export const PlayerQuizCard = ({ quiz }: PlayerQuizCardProps) => {
         <Text size="sm" c="dimmed">
           {quiz.description}
         </Text>
+        {quiz.timeLimitSeconds != null && quiz.timeLimitSeconds > 0 && (
+          <Text size="sm" mt="sm" c="dimmed">
+            {toMinute(quiz.timeLimitSeconds)} min limit
+          </Text>
+        )}
       </Card.Section>
 
       <Card.Section p="lg" mt="auto">
