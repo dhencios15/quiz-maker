@@ -17,7 +17,7 @@ export function useQuizSession() {
     setResult,
   } = useQuizSessionStore();
 
-  const { mutate: answerQuestionMutate } = useAnswerQuestion();
+  const { mutateAsync: answerQuestionMutate } = useAnswerQuestion();
   const { mutate: submitAttemptMutate, isPending: isSubmitting } =
     useSubmitAttempt();
 
@@ -41,24 +41,38 @@ export function useQuizSession() {
     (value: string) => {
       if (!attempt || !currentQuestion) return;
       setAnswer(currentQuestion.id, value);
-      answerQuestionMutate({
-        attemptId: attempt.id,
-        input: { questionId: currentQuestion.id, value },
-      });
     },
-    [attempt, currentQuestion, setAnswer, answerQuestionMutate],
+    [attempt, currentQuestion, setAnswer],
   );
 
-  const handleNext = useCallback(() => {
+  const saveCurrentAnswer = useCallback(async () => {
+    if (!attempt || !currentQuestion) return;
+    const value = answers[currentQuestion.id];
+    if (value !== undefined) {
+      try {
+        await answerQuestionMutate({
+          attemptId: attempt.id,
+          input: { questionId: currentQuestion.id, value },
+        });
+      } catch (error) {
+        console.error('Failed to save answer', error);
+      }
+    }
+  }, [attempt, currentQuestion, answers, answerQuestionMutate]);
+
+  const handleNext = useCallback(async () => {
+    await saveCurrentAnswer();
     if (!isLast) setCurrentIndex(currentIndex + 1);
-  }, [isLast, currentIndex, setCurrentIndex]);
+  }, [isLast, currentIndex, setCurrentIndex, saveCurrentAnswer]);
 
-  const handlePrevious = useCallback(() => {
+  const handlePrevious = useCallback(async () => {
+    await saveCurrentAnswer();
     if (!isFirst) setCurrentIndex(currentIndex - 1);
-  }, [isFirst, currentIndex, setCurrentIndex]);
+  }, [isFirst, currentIndex, setCurrentIndex, saveCurrentAnswer]);
 
-  const handleSubmit = useCallback(() => {
-    if (!attempt || isSubmitted) return;
+  const handleSubmit = useCallback(async () => {
+    await saveCurrentAnswer();
+    if (!attempt || isSubmitted || attempt.submittedAt !== null) return;
     submitAttemptMutate(attempt.id, {
       onSuccess: (result) => {
         setResult(result);
@@ -71,7 +85,7 @@ export function useQuizSession() {
         });
       },
     });
-  }, [attempt, isSubmitted, submitAttemptMutate, setResult, navigate]);
+  }, [attempt, isSubmitted, submitAttemptMutate, setResult, navigate, saveCurrentAnswer]);
 
   return {
     attempt,

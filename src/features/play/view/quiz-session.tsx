@@ -45,16 +45,18 @@ export const QuizSession = ({ quizId, attemptId }: QuizSessionProps) => {
     handleSubmit,
   } = useQuizSession();
 
+  const isCorrectAttempt = attempt !== null && attempt.id === Number(attemptId);
+
   const { timeRemaining, isTimedOut, isTimerWarning } = useQuizTimer({
-    startedAt: attempt?.startedAt ?? new Date().toISOString(),
-    timeLimitSeconds: attempt?.quiz.timeLimitSeconds,
+    startedAt: isCorrectAttempt ? attempt.startedAt : new Date().toISOString(),
+    timeLimitSeconds: isCorrectAttempt ? attempt.quiz.timeLimitSeconds : null,
     onTimeUp: handleSubmit,
   });
 
   useFocusTracking(Number(attemptId));
   useBeforeUnload(!isSubmitted);
 
-  if (!attempt) {
+  if (!attempt || !isCorrectAttempt) {
     return (
       <Center h={400}>
         <Box style={{ textAlign: 'center' }}>

@@ -18,7 +18,11 @@ function computeRemaining(
   startedAt: string,
   timeLimitSeconds: number,
 ): number {
-  const elapsed = (Date.now() - new Date(startedAt).getTime()) / 1000;
+  let dateStr = startedAt;
+  if (!dateStr.endsWith('Z') && !dateStr.includes('+')) {
+    dateStr += 'Z';
+  }
+  const elapsed = (Date.now() - new Date(dateStr).getTime()) / 1000;
   return Math.max(0, Math.floor(timeLimitSeconds - elapsed));
 }
 
@@ -31,15 +35,24 @@ export function useQuizTimer({
   const [timeRemaining, setTimeRemaining] = useState<number | null>(() =>
     hasNoTimer ? null : computeRemaining(startedAt, timeLimitSeconds),
   );
-  const hasFiredRef = useRef(false);
-
   const isTimedOut = timeRemaining !== null && timeRemaining <= 0;
   const isTimerWarning =
     timeRemaining !== null &&
     timeRemaining > 0 &&
     timeRemaining <= WARNING_THRESHOLD_SECONDS;
 
-  const stableOnTimeUp = useCallback(onTimeUp, [onTimeUp]);
+  // Keep onTimeUp ref current every render so the stable callback below
+  // always calls the latest version without needing it as a dep.
+  const onTimeUpRef = useRef(onTimeUp);
+  useEffect(() => {
+    onTimeUpRef.current = onTimeUp;
+  });
+
+  // Truly stable — never changes identity, so the isTimedOut effect below
+  // only re-runs when isTimedOut changes, not on every handleSubmit recreation.
+  const stableOnTimeUp = useCallback(() => {
+    onTimeUpRef.current();
+  }, []);
 
   useEffect(() => {
     if (hasNoTimer) return;
@@ -49,12 +62,25 @@ export function useQuizTimer({
     return () => clearInterval(id);
   }, [startedAt, timeLimitSeconds, hasNoTimer]);
 
+  // Track the previous timeRemaining so we can distinguish between:
+  //   - already expired on mount  (prevTimeRemainingRef = null) → show modal but no auto-submit
+  //   - naturally counted down to 0 during the session → auto-submit
+  const prevTimeRemainingRef = useRef<number | null>(null);
+  const hasFiredRef = useRef(false);
+
   useEffect(() => {
-    if (isTimedOut && !hasFiredRef.current) {
+    const prevWasPositive =
+      prevTimeRemainingRef.current !== null && prevTimeRemainingRef.current > 0;
+    if (isTimedOut && !hasFiredRef.current && prevWasPositive) {
       hasFiredRef.current = true;
       stableOnTimeUp();
     }
   }, [isTimedOut, stableOnTimeUp]);
+
+  // Must run AFTER the isTimedOut effect so the check above sees the old value.
+  useEffect(() => {
+    prevTimeRemainingRef.current = timeRemaining;
+  });
 
   return { timeRemaining, isTimedOut, isTimerWarning };
 }
