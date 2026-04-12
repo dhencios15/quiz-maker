@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useInterval } from '@mantine/hooks';
 
 type UseQuizTimerInput = {
   startedAt: string;
@@ -54,13 +55,16 @@ export function useQuizTimer({
     onTimeUpRef.current();
   }, []);
 
+  const timer = useInterval(() => {
+    setTimeRemaining(computeRemaining(startedAt, timeLimitSeconds as number));
+  }, 1000);
+
   useEffect(() => {
-    if (hasNoTimer) return;
-    const id = setInterval(() => {
-      setTimeRemaining(computeRemaining(startedAt, timeLimitSeconds));
-    }, 1000);
-    return () => clearInterval(id);
-  }, [startedAt, timeLimitSeconds, hasNoTimer]);
+    if (!hasNoTimer) {
+      timer.start();
+    }
+    return timer.stop;
+  }, [hasNoTimer, timer]);
 
   // Track the previous timeRemaining so we can distinguish between:
   //   - already expired on mount  (prevTimeRemainingRef = null) → show modal but no auto-submit
