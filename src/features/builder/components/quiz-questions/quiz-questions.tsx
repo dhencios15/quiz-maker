@@ -2,6 +2,7 @@ import type { Question } from '@/types/quiz';
 import { Grid, Paper, Stack, Text, Title } from '@mantine/core';
 import { useState } from 'react';
 import { QuestionForm } from './question-form';
+import { QuestionList } from './question-list';
 
 type QuizQuestionsProps = {
   quizId: number;
@@ -45,12 +46,12 @@ export const QuizQuestions = ({ quizId, questions }: QuizQuestionsProps) => {
         </Paper>
       </Grid.Col>
       <Grid.Col span={{ base: 12, md: 5 }}>
-        {/* <QuestionList
-      questions={questions}
-      editingId={editingQuestion?.id ?? null}
-      onEdit={(question: Question) => setEditingQuestion(question)}
-      onEditCancel={() => setEditingQuestion(null)}
-    /> */}
+        <QuestionList
+          questions={questions}
+          editingId={editingQuestion?.id ?? null}
+          onEdit={(question: Question) => setEditingQuestion(question)}
+          onEditCancel={() => setEditingQuestion(null)}
+        />
       </Grid.Col>
     </Grid>
   );
