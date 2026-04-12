@@ -1,9 +1,9 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { quizzesQueryOptions } from '@/features/builder/queries/quizzes.query';
+import { QuizLibrary } from '@/features/builder/view/quiz-library';
+import { createFileRoute } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/builder/')({
-  component: RouteComponent,
-})
-
-function RouteComponent() {
-  return <div>Hello "/builder/"!</div>
-}
+  loader: (opts) =>
+    opts.context.queryClient.ensureQueryData(quizzesQueryOptions),
+  component: QuizLibrary,
+});
