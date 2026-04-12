@@ -1,3 +1,4 @@
+import { QuizDetail } from '@/features/builder/view/quiz-detail';
 import { createFileRoute } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/builder/$quizId')({
@@ -5,5 +6,6 @@ export const Route = createFileRoute('/builder/$quizId')({
 });
 
 function RouteComponent() {
-  return <div>Hello "/builder/$quizId"!</div>;
+  const { quizId } = Route.useParams();
+  return <QuizDetail quizId={quizId} />;
 }
