@@ -70,8 +70,12 @@ export const QuestionDisplay = ({
           onSelect={() => {}}
         />
       )}
-      {question.type === 'short' && <ShortQuestion />}
-      {question.type === 'code' && <CodeQuestion />}
+      {question.type === 'short' && (
+        <ShortQuestion value={''} onChange={() => {}} />
+      )}
+      {question.type === 'code' && (
+        <CodeQuestion value={''} onChange={() => {}} />
+      )}
     </Box>
   );
 };

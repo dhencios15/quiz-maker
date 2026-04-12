@@ -1,0 +1,56 @@
+import type { Quiz } from '@/types/quiz';
+import {
+  Badge,
+  Button,
+  Card,
+  Group,
+  Text,
+  type CSSProperties,
+} from '@mantine/core';
+import { Link } from '@tanstack/react-router';
+import { ArrowRight } from 'lucide-react';
+
+type PlayerQuizCardProps = {
+  quiz: Quiz;
+};
+
+export const PlayerQuizCard = ({ quiz }: PlayerQuizCardProps) => {
+  return (
+    <Card shadow="sm" padding="lg" withBorder>
+      <Card.Section p="lg">
+        <Group justify="space-between" mt="md" mb="xs">
+          <Text fw={500}>{quiz.title}</Text>
+          <Badge color="green">Published</Badge>
+        </Group>
+
+        <Text size="sm" c="dimmed">
+          {quiz.description}
+        </Text>
+      </Card.Section>
+
+      <Card.Section p="lg" mt="auto">
+        <Link
+          to="/play/$quizId"
+          params={{ quizId: String(quiz.id) }}
+          style={{ textDecoration: 'none' } as CSSProperties}
+        >
+          <Button
+            variant="filled"
+            rightSection={<ArrowRight size={16} />}
+            size="sm"
+            mt="md"
+            fullWidth
+            styles={{
+              root: {
+                background: 'var(--mantine-color-blue-8)',
+                borderRadius: 12,
+              },
+            }}
+          >
+            Start Quiz
+          </Button>
+        </Link>
+      </Card.Section>
+    </Card>
+  );
+};
