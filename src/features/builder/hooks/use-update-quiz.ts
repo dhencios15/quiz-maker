@@ -1,4 +1,3 @@
-import type { Quiz } from '@/types/quiz';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { UpdateQuizInput } from '../data/update-quiz';
 import { updateQuiz } from '../data/update-quiz';
@@ -9,9 +8,9 @@ export const useUpdateQuiz = () => {
 
   return useMutation({
     mutationFn: (input: UpdateQuizInput) => updateQuiz(input),
-    onSuccess: (data: Quiz) => {
+    onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: quizKeys.detail(data.id),
+        queryKey: quizKeys.all,
       });
     },
   });
