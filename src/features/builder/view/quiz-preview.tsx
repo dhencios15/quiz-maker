@@ -1,4 +1,4 @@
-import { QuestionDisplay } from '@/features/play/components/question-display';
+import { QuestionDisplay } from '@/features/play';
 import {
   Badge,
   Box,
