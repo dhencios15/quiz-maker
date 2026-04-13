@@ -17,6 +17,7 @@ import {
   ArrowLeft,
   CheckCircle2,
   ClipboardPaste,
+  Clock,
   MonitorX,
   RotateCcw,
   Trophy,
@@ -58,6 +59,16 @@ function ResultsPage() {
   const totalQuestions = result.details.length;
   const correctCount = result.details.filter((d) => d.correct).length;
   const percentage = Math.round((result.score / totalQuestions) * 100);
+
+  const pendingCount = result.details.filter((detail) => {
+    const question = attempt.quiz.questions.find(
+      (q) => q.id === detail.questionId,
+    );
+
+    return question?.type === 'code';
+  }).length;
+  const hasPending = pendingCount > 0;
+
   const hasEvents = events.tabSwitches > 0 || events.pastes > 0;
 
   const handleTakeAgain = () => {
@@ -88,11 +99,19 @@ function ResultsPage() {
               size={64}
               radius="xl"
               variant="light"
-              color={percentage >= 70 ? 'green' : percentage >= 50 ? 'yellow' : 'red'}
+              color={
+                hasPending
+                  ? 'blue'
+                  : percentage >= 70
+                    ? 'green'
+                    : percentage >= 50
+                      ? 'yellow'
+                      : 'red'
+              }
               mx="auto"
               mb="lg"
             >
-              <Trophy size={32} />
+              {hasPending ? <Clock size={32} /> : <Trophy size={32} />}
             </ThemeIcon>
 
             <Title
@@ -104,7 +123,7 @@ function ResultsPage() {
             </Title>
 
             <Text c="dimmed" mb="xl">
-              Quiz completed
+              {hasPending ? 'Pending manual review' : 'Quiz completed'}
             </Text>
 
             <Title
@@ -112,7 +131,7 @@ function ResultsPage() {
               style={{ fontFamily: 'Manrope, sans-serif', fontSize: 56 }}
               mb="xs"
             >
-              {percentage}%
+              {percentage}%{hasPending && '*'}
             </Title>
 
             <Text c="dimmed" size="lg" mb="lg">
@@ -123,9 +142,24 @@ function ResultsPage() {
               value={percentage}
               size="lg"
               radius="xl"
-              color={percentage >= 70 ? 'green' : percentage >= 50 ? 'yellow' : 'red'}
+              color={
+                hasPending
+                  ? 'blue'
+                  : percentage >= 70
+                    ? 'green'
+                    : percentage >= 50
+                      ? 'yellow'
+                      : 'red'
+              }
               styles={{ root: { maxWidth: 300, margin: '0 auto' } }}
             />
+
+            {hasPending && (
+              <Text c="dimmed" size="sm" mt="xl" maw={400} mx="auto">
+                * Preliminary score. Your final score will be updated once your
+                code submissions are reviewed by an instructor.
+              </Text>
+            )}
           </Box>
 
           {/* Event summary */}
@@ -202,12 +236,21 @@ function ResultsPage() {
                 const question = attempt.quiz.questions.find(
                   (q) => q.id === detail.questionId,
                 );
+
+                const isCodeQuestion = question?.type === 'code';
+
                 return (
                   <Box key={detail.questionId}>
                     {i > 0 && <Divider />}
                     <Group py="sm" justify="space-between" wrap="nowrap">
                       <Group gap="sm" wrap="nowrap" style={{ minWidth: 0 }}>
-                        {detail.correct ? (
+                        {isCodeQuestion ? (
+                          <Clock
+                            size={20}
+                            color="var(--mantine-color-yellow-6)"
+                            style={{ flexShrink: 0 }}
+                          />
+                        ) : detail.correct ? (
                           <CheckCircle2
                             size={20}
                             color="var(--mantine-color-green-6)"
@@ -228,10 +271,20 @@ function ResultsPage() {
                       <Badge
                         size="sm"
                         variant="light"
-                        color={detail.correct ? 'green' : 'red'}
+                        color={
+                          isCodeQuestion
+                            ? 'yellow'
+                            : detail.correct
+                              ? 'green'
+                              : 'red'
+                        }
                         style={{ flexShrink: 0 }}
                       >
-                        {detail.correct ? 'Correct' : 'Incorrect'}
+                        {isCodeQuestion
+                          ? 'Pending Review'
+                          : detail.correct
+                            ? 'Correct'
+                            : 'Incorrect'}
                       </Badge>
                     </Group>
                   </Box>
