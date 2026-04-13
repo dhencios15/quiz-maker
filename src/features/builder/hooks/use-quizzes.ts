@@ -5,14 +5,28 @@ import { quizzesQueryOptions } from '../queries/quizzes.query';
 export type StatusFilter = 'all' | 'published' | 'draft';
 export type SortOrder = 'newest' | 'oldest' | 'title';
 
-export const useQuizzes = () => {
+export interface UseQuizzesOptions {
+  initialStatusFilter?: StatusFilter;
+}
+
+export const useQuizzes = (options?: UseQuizzesOptions) => {
   const { data: quizzes, isLoading } = useQuery(quizzesQueryOptions);
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>(
+    options?.initialStatusFilter ?? 'all'
+  );
   const [sortOrder, setSortOrder] = useState<SortOrder>('newest');
+  const [search, setSearch] = useState('');
 
   const filtered = useMemo(() => {
     if (!quizzes) return [];
     let result = [...quizzes];
+
+    if (search) {
+      result = result.filter((q) =>
+        q.title.toLowerCase().includes(search.toLowerCase())
+      );
+    }
+
     if (statusFilter === 'published')
       result = result.filter((q) => q.isPublished);
     if (statusFilter === 'draft') result = result.filter((q) => !q.isPublished);
@@ -29,7 +43,7 @@ export const useQuizzes = () => {
     if (sortOrder === 'title')
       result.sort((a, b) => a.title.localeCompare(b.title));
     return result;
-  }, [quizzes, statusFilter, sortOrder]);
+  }, [quizzes, statusFilter, sortOrder, search]);
 
   return {
     quizzes: filtered,
@@ -38,5 +52,7 @@ export const useQuizzes = () => {
     setStatusFilter,
     sortOrder,
     setSortOrder,
+    search,
+    setSearch,
   };
 };

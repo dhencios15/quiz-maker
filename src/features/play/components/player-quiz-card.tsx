@@ -1,4 +1,5 @@
 import type { Quiz } from '@/types/quiz';
+import { formatDate } from '@/utils/date-format';
 import { toMinute } from '@/utils/time-convert';
 import {
   Badge,
@@ -24,9 +25,6 @@ export const PlayerQuizCard = ({ quiz }: PlayerQuizCardProps) => {
           <Badge color="green">Published</Badge>
         </Group>
 
-        <Text size="sm" c="dimmed">
-          {quiz.description}
-        </Text>
         {quiz.timeLimitSeconds != null && quiz.timeLimitSeconds > 0 && (
           <Text size="sm" mt="sm" c="dimmed">
             {toMinute(quiz.timeLimitSeconds)} min limit
@@ -34,7 +32,13 @@ export const PlayerQuizCard = ({ quiz }: PlayerQuizCardProps) => {
         )}
       </Card.Section>
 
-      <Card.Section p="lg" mt="auto">
+      <Card.Section px="lg" py="md">
+        <Text size="sm" c="dimmed">
+          {quiz.description}
+        </Text>
+      </Card.Section>
+
+      <Card.Section px="lg" mt="auto">
         <Link
           to="/play/$quizId"
           params={{ quizId: String(quiz.id) }}
@@ -56,6 +60,12 @@ export const PlayerQuizCard = ({ quiz }: PlayerQuizCardProps) => {
             Start Quiz
           </Button>
         </Link>
+      </Card.Section>
+
+      <Card.Section px="lg" py="md">
+        <Text size="sm" c="dimmed">
+          CREATED {formatDate(quiz.createdAt).toUpperCase()}
+        </Text>
       </Card.Section>
     </Card>
   );

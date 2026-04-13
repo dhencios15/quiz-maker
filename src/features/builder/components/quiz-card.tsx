@@ -40,7 +40,7 @@ export const QuizCard = ({ quiz }: QuizCardProps) => {
           </div>
           <Badge
             variant="light"
-            color={quiz.isPublished ? 'blue' : 'gray'}
+            color={quiz.isPublished ? 'green' : 'gray'}
             size="sm"
           >
             {quiz.isPublished ? 'Published' : 'Draft'}

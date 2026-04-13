@@ -1,11 +1,11 @@
 import { MantineProvider } from '@mantine/core';
-import './styles.css';
 import { ModalsProvider } from '@mantine/modals';
 import { Notifications } from '@mantine/notifications';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { RouterProvider } from '@tanstack/react-router';
 import { createRoot } from 'react-dom/client';
+import './styles.css';
 
 import { queryClient } from './lib/query-client';
 import { router } from './router';
