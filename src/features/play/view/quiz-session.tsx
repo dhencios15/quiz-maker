@@ -157,7 +157,7 @@ export const QuizSession = ({ quizId, attemptId }: QuizSessionProps) => {
       />
 
       {/* Main content */}
-      <Box component="main" style={{ flex: 1, padding: '48px 24px 120px' }}>
+      <Box component="main" style={{ flex: 1, padding: '48px 24px 48px' }}>
         <Box style={{ maxWidth: 720, margin: '0 auto' }}>
           <Box
             style={{
@@ -174,100 +174,86 @@ export const QuizSession = ({ quizId, attemptId }: QuizSessionProps) => {
               onChange={handleChangeAnswer}
             />
           </Box>
-        </Box>
-      </Box>
 
-      {/* Fixed footer nav */}
-      <Box
-        component="nav"
-        style={{
-          position: 'fixed',
-          bottom: 0,
-          left: 0,
-          right: 0,
-          padding: '20px 32px',
-          background: 'var(--surface-container-lowest)',
-          boxShadow: '0 -12px 32px -4px rgba(11, 25, 45, 0.06)',
-          borderTopLeftRadius: 16,
-          borderTopRightRadius: 16,
-          zIndex: 100,
-        }}
-      >
-        <Group justify="space-between" maw={1280} mx="auto">
-          <Button
-            variant="default"
-            leftSection={<ArrowLeft size={16} />}
-            disabled={isFirst}
-            onClick={handlePrevious}
-            styles={{
-              root: {
-                background: 'var(--surface-container-high)',
-                border: 'none',
-                borderRadius: 12,
-                height: 48,
-                paddingInline: 32,
-              },
-            }}
-          >
-            Previous
-          </Button>
-
-          <Group gap={6} visibleFrom="md">
-            {questions.map((q, i) => (
-              <Box
-                key={q.id}
-                style={{
-                  width: i === currentIndex ? 24 : 8,
-                  height: 8,
-                  borderRadius: 999,
-                  background:
-                    i === currentIndex
-                      ? 'var(--primary)'
-                      : answers[q.id] !== undefined
-                        ? 'rgba(0, 68, 184, 0.35)'
-                        : 'var(--surface-container-highest)',
-                  transition: 'width 200ms ease, background 200ms ease',
+          {/* Inline footer nav */}
+          <Box component="nav" mt="xl">
+            <Group justify="space-between" w="100%">
+              <Button
+                variant="default"
+                leftSection={<ArrowLeft size={16} />}
+                disabled={isFirst}
+                onClick={handlePrevious}
+                styles={{
+                  root: {
+                    background: 'var(--surface-container-high)',
+                    border: 'none',
+                    borderRadius: 12,
+                    height: 48,
+                    paddingInline: 32,
+                  },
                 }}
-              />
-            ))}
-          </Group>
+              >
+                Previous
+              </Button>
 
-          {isLast ? (
-            <Button
-              variant="filled"
-              onClick={handleSubmit}
-              loading={isSubmitting}
-              styles={{
-                root: {
-                  borderRadius: 12,
-                  height: 48,
-                  paddingInline: 32,
-                  background:
-                    'linear-gradient(135deg, #0044b8 0%, #095ae9 100%)',
-                },
-              }}
-            >
-              Submit Quiz
-            </Button>
-          ) : (
-            <Button
-              variant="filled"
-              rightSection={<ArrowRight size={16} />}
-              onClick={handleNext}
-              styles={{
-                root: {
-                  borderRadius: 12,
-                  height: 48,
-                  paddingInline: 32,
-                  background:
-                    'linear-gradient(135deg, #0044b8 0%, #095ae9 100%)',
-                },
-              }}
-            >
-              Next
-            </Button>
-          )}
-        </Group>
+              <Group gap={6} visibleFrom="sm">
+                {questions.map((q, i) => (
+                  <Box
+                    key={q.id}
+                    style={{
+                      width: i === currentIndex ? 24 : 8,
+                      height: 8,
+                      borderRadius: 999,
+                      background:
+                        i === currentIndex
+                          ? 'var(--primary)'
+                          : answers[q.id] !== undefined
+                            ? 'rgba(0, 68, 184, 0.35)'
+                            : 'var(--surface-container-highest)',
+                      transition: 'width 200ms ease, background 200ms ease',
+                    }}
+                  />
+                ))}
+              </Group>
+
+              {isLast ? (
+                <Button
+                  variant="filled"
+                  onClick={handleSubmit}
+                  loading={isSubmitting}
+                  styles={{
+                    root: {
+                      borderRadius: 12,
+                      height: 48,
+                      paddingInline: 32,
+                      background:
+                        'linear-gradient(135deg, #0044b8 0%, #095ae9 100%)',
+                    },
+                  }}
+                >
+                  Submit Quiz
+                </Button>
+              ) : (
+                <Button
+                  variant="filled"
+                  rightSection={<ArrowRight size={16} />}
+                  onClick={handleNext}
+                  styles={{
+                    root: {
+                      borderRadius: 12,
+                      height: 48,
+                      paddingInline: 32,
+                      background:
+                        'linear-gradient(135deg, #0044b8 0%, #095ae9 100%)',
+                    },
+                  }}
+                >
+                  Next
+                </Button>
+              )}
+            </Group>
+          </Box>
+        </Box>
       </Box>
     </Box>
   );
