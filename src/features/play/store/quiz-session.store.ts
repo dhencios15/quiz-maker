@@ -1,9 +1,9 @@
 import type { Attempt } from '@/types/attempt';
 import type { Result } from '@/types/result';
 import { create } from 'zustand';
-import { persist, createJSONStorage } from 'zustand/middleware';
+import { createJSONStorage, persist } from 'zustand/middleware';
 
-type EventCounts = {
+export type EventCounts = {
   tabSwitches: number;
   pastes: number;
 };
