@@ -18,22 +18,28 @@ type PlayerQuizCardProps = {
 
 export const PlayerQuizCard = ({ quiz }: PlayerQuizCardProps) => {
   return (
-    <Card shadow="sm" padding="lg" withBorder>
+    <Card 
+      shadow="sm" 
+      padding="lg" 
+      withBorder 
+      h="100%" 
+      style={{ display: 'flex', flexDirection: 'column' }}
+    >
       <Card.Section p="lg">
-        <Group justify="space-between" mt="md" mb="xs">
+        <Group justify="space-between" mt="md">
           <Text fw={500}>{quiz.title}</Text>
           <Badge color="green">Published</Badge>
         </Group>
 
         {quiz.timeLimitSeconds != null && quiz.timeLimitSeconds > 0 && (
-          <Text size="sm" mt="sm" c="dimmed">
+          <Text size="sm" c="dimmed">
             {toMinute(quiz.timeLimitSeconds)} min limit
           </Text>
         )}
       </Card.Section>
 
-      <Card.Section px="lg" py="md">
-        <Text size="sm" c="dimmed">
+      <Card.Section px="lg" py="sm">
+        <Text size="sm" c="dimmed" lineClamp={2}>
           {quiz.description}
         </Text>
       </Card.Section>
