@@ -68,9 +68,23 @@ This project is built with modern, high-performance web development technologies
 
 ---
 
-## Folder Structure
+## Architectural Decisions & Trade-offs
 
-The application source code is organized strictly and modularly inside the `/src` folder.
+1. **Feature-Sliced Design (`src/features/*`)**
+   - **Decision:** Code is organized by feature domains (e.g., `play`, `lobby`, `results`) rather than grouped purely by technical role (e.g., all hooks together, all components together).
+   - **Trade-off:** It provides extremely high cohesion and makes scaling easier. However, it requires discipline to avoid circular dependencies across different features.
+
+2. **Dual State Management (Zustand + TanStack Query)**
+   - **Decision:** We separate Server State from Client State. Server state (fetching, caching, mutating data) is strictly handled by TanStack React Query. Client state (ephemeral UI states, timer data, local quiz session changes) is handled by Zustand.
+   - **Trade-off:** This eliminates complex reducer logic and race conditions often found when caching API data natively in Redux or Context. The downside is adding two libraries, slightly increasing bundle size and the learning curve for new developers.
+
+3. **TanStack Router**
+   - **Decision:** Chosen over React Router for its powerful type-safety and file-based routing generation capabilities.
+   - **Trade-off:** Type-safety minimizes runtime errors drastically when navigating or extracting URL search parameters. It does, however, add an auto-generated file (`routeTree.gen.ts`) which requires a background dev server to maintain optimally.
+
+### Folder Structure
+
+The application source code is organized strictly and modularly inside the `/src` folder, reflecting the feature-sliced architecture.
 
 ```
 quiz-maker-exam/
@@ -96,3 +110,21 @@ quiz-maker-exam/
 ├── tsconfig.*.json          # TypeScript strict guidelines & configurations
 └── vite.config.ts           # Vite Bundler configuration file
 ```
+
+---
+
+## Anti-Cheat Implementation
+
+The app tracks user disruptions during the quiz to preserve exam integrity. The tracking logic is encapsulated in the `useFocusTracking` hook.
+
+### What We Log
+1. **Tab/Window Switches:** Logged whenever the browser window loses focus natively (window `blur` event) or the document explicitly becomes hidden (Page Visibility API `visibilitychange`).
+2. **Copying / Pasting:** Logged whenever the user triggers a native `paste` event inside the quiz window.
+
+### Where and How it is Handled
+- **Detection Component:** `src/features/play/hooks/use-focus-tracking.ts`
+- **Debouncing:** To prevent spamming the backend from multiple rapid events (e.g., a flurry of quick key presses or erratic window blurring), events are debounced by a 1-second interval (`useDebouncedCallback`).
+- **Data Flow:** 
+  1. The event occurs.
+  2. The local `Zustand` store (`useQuizSessionStore`) increments an internal counter (`tabSwitches` or `pastes`) for immediate UI reflection if needed.
+  3. A React Query Mutation (`useRecordEvent`) is triggered, which instantly sends an API request to the backend with the `attemptId` and the specific anomaly (`event: 'tab_switch'` or `event: 'paste'`).
