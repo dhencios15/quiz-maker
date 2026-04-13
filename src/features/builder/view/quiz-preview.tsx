@@ -214,24 +214,24 @@ export const QuizPreview = ({ quizId }: QuizPreviewProps) => {
             ))}
           </Group>
 
-          {/* Next / Back to Library */}
+          {/* Next / Back to My Quizzes */}
           {isLast ? (
-            <Button
-              component={Link}
-              to="/"
-              variant="filled"
-              styles={{
-                root: {
-                  borderRadius: 12,
-                  height: 48,
-                  paddingInline: 32,
-                  background:
-                    'linear-gradient(135deg, #0044b8 0%, #095ae9 100%)',
-                },
-              }}
-            >
-              Back to Library
-            </Button>
+            <Link to="/builder" style={{ textDecoration: 'none' }}>
+              <Button
+                variant="filled"
+                styles={{
+                  root: {
+                    borderRadius: 12,
+                    height: 48,
+                    paddingInline: 32,
+                    background:
+                      'linear-gradient(135deg, #0044b8 0%, #095ae9 100%)',
+                  },
+                }}
+              >
+                Back to My Quizzes
+              </Button>
+            </Link>
           ) : (
             <Button
               variant="filled"
