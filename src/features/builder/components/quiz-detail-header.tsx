@@ -1,6 +1,17 @@
 import type { QuizWithQuestions } from '@/types/quiz';
-import { Anchor, Badge, Button, CopyButton, Group, Modal, Paper, Stack, Text } from '@mantine/core';
-import { useDisclosure } from '@mantine/hooks';
+import {
+  Anchor,
+  Badge,
+  Button,
+  CopyButton,
+  Divider,
+  Group,
+  Modal,
+  Paper,
+  Stack,
+  Text,
+} from '@mantine/core';
+import { useClipboard, useDisclosure } from '@mantine/hooks';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { Check, Copy, Eye } from 'lucide-react';
 import { useUpdateQuiz } from '../hooks/use-update-quiz';
@@ -12,6 +23,7 @@ type QuizDetailHeaderProps = {
 export const QuizDetailHeader = ({ quiz }: QuizDetailHeaderProps) => {
   const navigate = useNavigate();
   const { mutate: updateQuiz, isPending: isUpdating } = useUpdateQuiz();
+  const clipboard = useClipboard({ timeout: 500 });
   const [opened, { open, close }] = useDisclosure(false);
 
   const handlePublishQuiz = () => {
@@ -25,7 +37,7 @@ export const QuizDetailHeader = ({ quiz }: QuizDetailHeaderProps) => {
     );
   };
 
-  console.log(quiz)
+  console.log(quiz);
 
   return (
     <>
@@ -55,6 +67,18 @@ export const QuizDetailHeader = ({ quiz }: QuizDetailHeaderProps) => {
           >
             {quiz.isPublished ? 'Published' : 'Draft'}
           </Badge>
+          <Divider orientation="vertical" />
+          <Button
+            onClick={() => clipboard.copy(quiz.id.toString())}
+            variant="gradient"
+            color={clipboard.copied ? 'teal' : 'default'}
+            size="xs"
+            leftSection={
+              clipboard.copied ? <Check size={14} /> : <Copy size={14} />
+            }
+          >
+            {clipboard.copied ? 'ID Copied!' : 'Copy Quiz ID'}
+          </Button>
         </Group>
         <Group gap="sm">
           <Button
@@ -91,23 +115,39 @@ export const QuizDetailHeader = ({ quiz }: QuizDetailHeaderProps) => {
         </Group>
       </Group>
 
-      <Modal opened={opened} onClose={close} title="Quiz Published Successfully!" centered>
+      <Modal
+        opened={opened}
+        onClose={close}
+        title="Quiz Published Successfully!"
+        centered
+      >
         <Stack gap="md">
           <Text size="sm" c="dimmed">
-            Your quiz is now live and ready to be taken. Share the Quiz ID below with your participants.
+            Your quiz is now live and ready to be taken. Share the Quiz ID below
+            with your participants.
           </Text>
 
-          <Paper withBorder p="md" radius="md" bg="var(--surface-container, var(--mantine-color-gray-0))">
+          <Paper
+            withBorder
+            p="md"
+            radius="md"
+            bg="var(--surface-container, var(--mantine-color-gray-0))"
+          >
             <Stack gap="xs">
               <Text fw={600} size="lg">
                 {quiz.title}
               </Text>
-              <Text size="sm" c="dimmed" fs={!quiz.description ? "italic" : "normal"}>
-                {quiz.description || "No description provided."}
+              <Text
+                size="sm"
+                c="dimmed"
+                fs={!quiz.description ? 'italic' : 'normal'}
+              >
+                {quiz.description || 'No description provided.'}
               </Text>
               <Group mt="xs">
                 <Badge variant="light" color="blue">
-                  {quiz.questions.length} {quiz.questions.length === 1 ? 'Question' : 'Questions'}
+                  {quiz.questions.length}{' '}
+                  {quiz.questions.length === 1 ? 'Question' : 'Questions'}
                 </Badge>
               </Group>
             </Stack>
@@ -120,7 +160,9 @@ export const QuizDetailHeader = ({ quiz }: QuizDetailHeaderProps) => {
                   color={copied ? 'teal' : 'default'}
                   onClick={copy}
                   variant={copied ? 'light' : 'default'}
-                  leftSection={copied ? <Check size={16} /> : <Copy size={16} />}
+                  leftSection={
+                    copied ? <Check size={16} /> : <Copy size={16} />
+                  }
                 >
                   {copied ? 'ID Copied!' : 'Copy Quiz ID'}
                 </Button>
