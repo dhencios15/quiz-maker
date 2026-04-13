@@ -1,75 +1,98 @@
-# React + TypeScript + Vite
+# Quiz Maker Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Prerequisites
 
-Currently, two official plugins are available:
+To run this project, ensure you have the following tools installed on your machine:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Node.js**: Version 18 or higher is recommended.
+- **Code Editor**: VSCode is highly recommended.
 
-## React Compiler
+### Backend Setup (`hiring-quiz-maker-backend-main`)
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+This frontend application requires the corresponding backend to be running to function properly.
 
-Note: This will impact Vite dev & build performances.
+1. Download the `hiring-quiz-maker-backend-main`.
+2. Navigate into the backend project directory.
+3. Install the necessary packages. `npm install`
+4. **Follow the instructions in the backend's `README.md`** to configure environment variables, properly set up the database (if any), and start the backend development server.
+5. Ensure the backend server is running and accessible before interacting with the frontend.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Once the backend is up and running, follow these steps to start the frontend project:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+1. **Install Dependencies**
+   Navigate to the root of this project (`quiz-maker-exam`) and run:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+   ```bash
+   npm install
+   ```
+
+2. **Environment Configuration**
+   Copy the example environment file:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   Ensure that the API URL points to the backend server you started in the prerequisites.
+   _(Note: Adjust the variables as needed to match your local backend port.)_
+
+3. **Start the Development Server**
+   Start the Vite dev server by running:
+
+   ```bash
+   npm run dev
+   ```
+
+4. **Access the Application**
+   Open your browser and navigate to `http://localhost:5173` (or the port specified by Vite in your terminal).
+
+---
+
+## Tech Stack Used
+
+This project is built with modern, high-performance web development technologies:
+
+- **Framework:** React 19
+- **Language:** TypeScript
+- **Build Tool:** Vite
+- **Routing:** TanStack Router (`@tanstack/react-router`)
+- **State Management & Data Fetching:** Zustand and TanStack React Query
+- **UI Components & Styling:** Mantine UI (`@mantine/core`, hooks, forms, modals, notifications)
+- **Validation:** Zod
+- **Icons:** Lucide React
+- **Date parsing:** Dayjs
+
+---
+
+## Folder Structure
+
+The application source code is organized strictly and modularly inside the `/src` folder.
+
 ```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+quiz-maker-exam/
+├── public/                  # Public static assets
+├── src/                     # Main source code
+│   ├── assets/              # Project static files (images, standard icons, etc.)
+│   ├── components/          # Reusable, generic UI building blocks
+│   ├── constant/            # Application-wide static constants & configs
+│   ├── features/            # Feature-based modules (e.g., quiz lobby, test session) encompassing specific logics, components, and hooks
+│   ├── lib/                 # Third-party libraries setup and configurations
+│   ├── routes/              # TanStack Router page views definitions
+│   ├── types/               # Global TypeScript definitions and interfaces
+│   ├── utils/               # App-wide helper functions and utilities
+│   ├── main.tsx             # Application entry point
+│   ├── router.tsx           # App Router configuration setup
+│   ├── routeTree.gen.ts     # Auto-generated TanStack router tree
+│   ├── styles.css           # Global stylesheet
+│   └── theme.ts             # Mantine custom theme configuration
+├── .env                     # Environment variables configurations
+├── index.html               # Vite HTML entry point
+├── package.json             # NPM dependencies & scripts
+├── postcss.config.cjs       # PostCSS Config (required for Mantine styling)
+├── tsconfig.*.json          # TypeScript strict guidelines & configurations
+└── vite.config.ts           # Vite Bundler configuration file
 ```
