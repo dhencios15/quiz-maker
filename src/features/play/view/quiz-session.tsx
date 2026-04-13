@@ -1,6 +1,4 @@
-import { formatSeconds } from '@/utils/time-convert';
 import {
-  Badge,
   Box,
   Button,
   Center,
@@ -12,13 +10,10 @@ import {
   type CSSProperties,
 } from '@mantine/core';
 import { Link } from '@tanstack/react-router';
-import { ArrowLeft, ArrowRight, Clock } from 'lucide-react';
-import { TimesUpModal } from '../components/modal/times-up-modal';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { QuestionDisplay } from '../components/question-display';
-import { useBeforeUnload } from '../hooks/use-before-unload';
 import { useFocusTracking } from '../hooks/use-focus-tracking';
 import { useQuizSession } from '../hooks/use-quiz-session';
-import { useQuizTimer } from '../hooks/use-quiz-timer';
 
 type QuizSessionProps = {
   quizId: string;
@@ -38,7 +33,6 @@ export const QuizSession = ({ quizId, attemptId }: QuizSessionProps) => {
     progress,
     answers,
     isSubmitting,
-    isSubmitted,
     handleChangeAnswer,
     handleNext,
     handlePrevious,
@@ -47,14 +41,7 @@ export const QuizSession = ({ quizId, attemptId }: QuizSessionProps) => {
 
   const isCorrectAttempt = attempt !== null && attempt.id === Number(attemptId);
 
-  const { timeRemaining, isTimedOut, isTimerWarning } = useQuizTimer({
-    startedAt: isCorrectAttempt ? attempt.startedAt : new Date().toISOString(),
-    timeLimitSeconds: isCorrectAttempt ? attempt.quiz.timeLimitSeconds : null,
-    onTimeUp: handleSubmit,
-  });
-
   useFocusTracking(Number(attemptId));
-  useBeforeUnload(!isSubmitted);
 
   if (!attempt || !isCorrectAttempt) {
     return (
@@ -99,12 +86,6 @@ export const QuizSession = ({ quizId, attemptId }: QuizSessionProps) => {
         background: 'var(--surface)',
       }}
     >
-      <TimesUpModal
-        isTimedOut={isTimedOut}
-        isSubmitting={isSubmitting}
-        handleSubmit={handleSubmit}
-      />
-
       {/* Sticky header */}
       <Box
         component="header"
@@ -135,17 +116,6 @@ export const QuizSession = ({ quizId, attemptId }: QuizSessionProps) => {
           >
             {attempt.quiz.title}
           </Title>
-
-          {timeRemaining !== null && (
-            <Badge
-              color={isTimerWarning ? 'red' : 'blue'}
-              variant="light"
-              leftSection={<Clock size={12} />}
-              radius="xl"
-            >
-              {formatSeconds(timeRemaining)}
-            </Badge>
-          )}
         </Group>
       </Box>
 

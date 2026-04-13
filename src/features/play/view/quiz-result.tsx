@@ -72,7 +72,7 @@ export const QuizResult = ({ quizId }: { quizId: string }) => {
                   },
                 }}
               >
-                Browse Quizzes
+                Take Other Quizzes
               </Button>
             </Link>
           </Group>

@@ -9,10 +9,7 @@ import {
   ThemeIcon,
   Title,
 } from '@mantine/core';
-import { modals } from '@mantine/modals';
-import { BookOpen, ChevronDown, ChevronUp, Trash2, X } from 'lucide-react';
-import { useDeleteQuestion } from '../../hooks/use-delete-question';
-import { useQuestionListOrdering } from '../../hooks/use-question-list-ordering';
+import { BookOpen, X } from 'lucide-react';
 
 const TYPE_COLORS = { mcq: 'blue', short: 'teal', code: 'violet' } as const;
 const TYPE_LABELS = { mcq: 'MCQ', short: 'Short', code: 'Code' } as const;
@@ -30,29 +27,6 @@ export const QuestionList = ({
   onEdit,
   onEditCancel,
 }: QuestionListProps) => {
-  const { mutate: deleteQuestion, isPending: isDeleting } = useDeleteQuestion();
-  const { sortedQuestions, moveQuestionUp, moveQuestionDown, isReordering } =
-    useQuestionListOrdering({
-      questions,
-    });
-  const isActionPending = isDeleting || isReordering;
-  const handleDeleteQuestion = (question: Question) => {
-    modals.openConfirmModal({
-      title: 'Delete this question?',
-      centered: true,
-      labels: { confirm: 'Delete', cancel: 'Cancel' },
-      confirmProps: { color: 'red' },
-      children: (
-        <Text size="sm">
-          This action permanently removes this question and cannot be undone.
-          Please confirm to continue.
-        </Text>
-      ),
-      onConfirm: () => {
-        deleteQuestion(question.id);
-      },
-    });
-  };
   return (
     <Stack gap="md">
       {/* Header */}
@@ -86,24 +60,15 @@ export const QuestionList = ({
       )}
 
       {/* Question items */}
-      {sortedQuestions.length > 0 &&
-        sortedQuestions.map((question, index) => (
+      {questions.length > 0 &&
+        questions.map((question, index) => (
           <QuestionItems
             key={question.id}
             question={question}
             displayIndex={index}
-            totalQuestions={sortedQuestions.length}
             isEditing={editingId === question.id}
-            isActionPending={isActionPending}
             onEdit={() => onEdit(question)}
             onEditCancel={onEditCancel}
-            onMoveUp={() => {
-              void moveQuestionUp(question.id);
-            }}
-            onMoveDown={() => {
-              void moveQuestionDown(question.id);
-            }}
-            onDelete={() => handleDeleteQuestion(question)}
           />
         ))}
 
@@ -130,30 +95,18 @@ export const QuestionList = ({
 type QuestionItemsProps = {
   question: Question;
   displayIndex: number;
-  totalQuestions: number;
   isEditing: boolean;
-  isActionPending: boolean;
   onEdit: () => void;
   onEditCancel: () => void;
-  onMoveUp: () => void;
-  onMoveDown: () => void;
-  onDelete: () => void;
 };
 
 const QuestionItems = ({
   question,
   displayIndex,
-  totalQuestions,
   isEditing,
-  isActionPending,
   onEdit,
   onEditCancel,
-  onMoveUp,
-  onMoveDown,
-  onDelete,
 }: QuestionItemsProps) => {
-  const isFirstQuestion = displayIndex === 0;
-  const isLastQuestion = displayIndex === totalQuestions - 1;
   const questionItemStyles = isEditing
     ? {
         borderColor: 'var(--mantine-color-blue-6)',
@@ -178,40 +131,14 @@ const QuestionItems = ({
       <Group justify="space-between" align="flex-start" wrap="nowrap">
         {/* Number + content */}
         <Group gap="sm" align="flex-start" style={{ flex: 1, minWidth: 0 }}>
-          <Stack gap={2} align="center">
-            <ActionIcon
-              variant="subtle"
-              size="xs"
-              aria-label={`Move question ${displayIndex + 1} up`}
-              disabled={isFirstQuestion || isActionPending}
-              onClick={(event) => {
-                event.stopPropagation();
-                onMoveUp();
-              }}
-            >
-              <ChevronUp size={12} />
-            </ActionIcon>
-            <Text
-              size="xs"
-              c="dimmed"
-              fw={700}
-              style={{ minWidth: 16, textAlign: 'center' }}
-            >
-              {displayIndex + 1}
-            </Text>
-            <ActionIcon
-              variant="subtle"
-              size="xs"
-              aria-label={`Move question ${displayIndex + 1} down`}
-              disabled={isLastQuestion || isActionPending}
-              onClick={(event) => {
-                event.stopPropagation();
-                onMoveDown();
-              }}
-            >
-              <ChevronDown size={12} />
-            </ActionIcon>
-          </Stack>
+          <Text
+            size="xs"
+            c="dimmed"
+            fw={700}
+            style={{ minWidth: 16, textAlign: 'center', paddingTop: 2 }}
+          >
+            {displayIndex + 1}
+          </Text>
           <Stack gap={4} style={{ flex: 1, minWidth: 0 }}>
             <Group gap="xs">
               <Badge
@@ -230,7 +157,7 @@ const QuestionItems = ({
 
         {/* Actions */}
         <Group gap={4} style={{ flexShrink: 0 }}>
-          {isEditing ? (
+          {isEditing && (
             <ActionIcon
               variant="subtle"
               color="gray"
@@ -242,20 +169,6 @@ const QuestionItems = ({
               aria-label="Cancel editing"
             >
               <X size={14} />
-            </ActionIcon>
-          ) : (
-            <ActionIcon
-              variant="subtle"
-              color="red"
-              size="sm"
-              disabled={isActionPending}
-              onClick={(event) => {
-                event.stopPropagation();
-                onDelete();
-              }}
-              aria-label="Delete question"
-            >
-              <Trash2 size={14} />
             </ActionIcon>
           )}
         </Group>

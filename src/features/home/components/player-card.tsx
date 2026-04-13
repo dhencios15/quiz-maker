@@ -100,7 +100,7 @@ export const PlayerCard = () => {
 
           <Anchor
             component={Link}
-            to="/play"
+            to="/builder/new"
             ta="center"
             size="sm"
             style={{
@@ -109,7 +109,7 @@ export const PlayerCard = () => {
               marginTop: 8,
             }}
           >
-            Browse all published quizzes →
+            Create your own quiz →
           </Anchor>
         </Stack>
       </Stack>

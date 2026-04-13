@@ -82,6 +82,16 @@ This project is built with modern, high-performance web development technologies
    - **Decision:** Chosen over React Router for its powerful type-safety and file-based routing generation capabilities.
    - **Trade-off:** Type-safety minimizes runtime errors drastically when navigating or extracting URL search parameters. It does, however, add an auto-generated file (`routeTree.gen.ts`) which requires a background dev server to maintain optimally.
 
+## Architecture Decisions & Scope
+
+- **Update vs. Delete:** While adhering to the 'tight scope' constraint, I retained the 'Update' functionality for quizzes and questions to ensure a baseline usable UX (e.g., allowing users to fix typos). However, I completely removed the 'Delete' functionality to avoid feature creep while ensuring UI layouts remain intact.
+
+- **Preview Mode & Builder Library:** I retained the Builder Preview Mode and Builder Quiz Library. Because I was able to highly reuse existing components, these features provided a significantly better builder experience with almost zero overhead. The Player Catalog, however, was removed to strictly adhere to the 'input quizId -> load' requirement.
+
+- **Timers & Extras:** Extraneous features like timers, question re-ordering, and page unload warnings were intentionally excluded to strictly adhere to the minimum UX outline requested.
+
+---
+
 ### Folder Structure
 
 The application source code is organized strictly and modularly inside the `/src` folder, reflecting the feature-sliced architecture.

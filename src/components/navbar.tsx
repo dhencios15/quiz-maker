@@ -3,7 +3,7 @@ import { Link } from '@tanstack/react-router';
 
 const links = [
   { label: 'Home', to: '/' },
-  { label: 'Browse Quizzes', to: '/play' },
+  { label: 'My Quizzes', to: '/builder' },
 ];
 
 const navLinkBaseStyle: React.CSSProperties = {
@@ -73,17 +73,6 @@ export const Navbar = () => {
             ))}
           </nav>
         </Group>
-
-        <Link
-          to="/builder"
-          activeOptions={{ exact: true }}
-          style={navLinkBaseStyle}
-          activeProps={{
-            style: { ...navLinkBaseStyle, ...navLinkActiveStyle },
-          }}
-        >
-          My Quizzes
-        </Link>
       </Group>
     </header>
   );
