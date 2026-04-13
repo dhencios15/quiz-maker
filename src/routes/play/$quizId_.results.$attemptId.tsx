@@ -1,9 +1,15 @@
 import { useQuizSessionStore } from '@/features/play/store/quiz-session.store';
 import {
+  formatExpectedAnswer,
+  formatUserAnswer,
+} from '@/features/play/utils/format-answer';
+import {
   Badge,
   Box,
   Button,
   Center,
+  Code,
+  Collapse,
   Divider,
   Group,
   Progress,
@@ -11,11 +17,15 @@ import {
   Text,
   ThemeIcon,
   Title,
+  UnstyledButton,
 } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import {
   ArrowLeft,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   ClipboardPaste,
   Clock,
   MonitorX,
@@ -28,9 +38,41 @@ export const Route = createFileRoute('/play/$quizId_/results/$attemptId')({
   component: ResultsPage,
 });
 
+function CodeAnswerBlock({ code }: { code: string }) {
+  const [opened, { toggle }] = useDisclosure(false);
+  return (
+    <Box>
+      <UnstyledButton
+        onClick={toggle}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 4,
+          marginBottom: 4,
+        }}
+      >
+        <Text size="xs" fw={600} c="dimmed">
+          Your code
+        </Text>
+        {opened ? (
+          <ChevronUp size={12} color="var(--mantine-color-dimmed)" />
+        ) : (
+          <ChevronDown size={12} color="var(--mantine-color-dimmed)" />
+        )}
+      </UnstyledButton>
+      <Collapse expanded={opened}>
+        <Code block style={{ fontSize: 12, maxHeight: 200, overflowY: 'auto' }}>
+          {code}
+        </Code>
+      </Collapse>
+    </Box>
+  );
+}
+
 function ResultsPage() {
   const { quizId } = Route.useParams();
-  const { attempt, result, events, resetSession } = useQuizSessionStore();
+  const { attempt, result, events, answers, resetSession } =
+    useQuizSessionStore();
 
   if (!result || !attempt) {
     return (
@@ -238,11 +280,25 @@ function ResultsPage() {
                 );
 
                 const isCodeQuestion = question?.type === 'code';
+                const userRawAnswer = answers[detail.questionId];
+                const userAnswerText = question
+                  ? formatUserAnswer(question, userRawAnswer)
+                  : null;
+                const hasAnswer = userAnswerText !== null;
+                const expectedText =
+                  question && !detail.correct
+                    ? formatExpectedAnswer(question, detail.expected)
+                    : null;
 
                 return (
                   <Box key={detail.questionId}>
                     {i > 0 && <Divider />}
-                    <Group py="sm" justify="space-between" wrap="nowrap">
+                    <Group
+                      pt="sm"
+                      pb={hasAnswer ? 'xs' : 'sm'}
+                      justify="space-between"
+                      wrap="nowrap"
+                    >
                       <Group gap="sm" wrap="nowrap" style={{ minWidth: 0 }}>
                         {isCodeQuestion ? (
                           <Clock
@@ -287,6 +343,77 @@ function ResultsPage() {
                             : 'Incorrect'}
                       </Badge>
                     </Group>
+
+                    {/* Answer detail tier */}
+                    <Box
+                      pb="sm"
+                      pl={28}
+                      style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 6,
+                      }}
+                    >
+                      {isCodeQuestion ? (
+                        <>
+                          {hasAnswer ? (
+                            <CodeAnswerBlock code={userRawAnswer} />
+                          ) : (
+                            <Text size="xs" c="dimmed" fs="italic">
+                              No answer submitted
+                            </Text>
+                          )}
+                          <Text size="xs" c="yellow.7">
+                            Awaiting manual review by your instructor.
+                          </Text>
+                        </>
+                      ) : (
+                        <>
+                          <Group gap="xs" align="flex-start">
+                            <Text
+                              size="xs"
+                              c="dimmed"
+                              style={{ whiteSpace: 'nowrap', paddingTop: 1 }}
+                            >
+                              Your answer:
+                            </Text>
+                            {hasAnswer ? (
+                              <Text
+                                size="xs"
+                                fw={500}
+                                c={detail.correct ? 'green.7' : 'red.7'}
+                                style={{ wordBreak: 'break-word' }}
+                              >
+                                {userAnswerText}
+                              </Text>
+                            ) : (
+                              <Text size="xs" c="dimmed" fs="italic">
+                                No answer submitted
+                              </Text>
+                            )}
+                          </Group>
+                          {expectedText && (
+                            <Group gap="xs" align="flex-start">
+                              <Text
+                                size="xs"
+                                c="dimmed"
+                                style={{ whiteSpace: 'nowrap', paddingTop: 1 }}
+                              >
+                                Correct answer:
+                              </Text>
+                              <Text
+                                size="xs"
+                                fw={500}
+                                c="green.7"
+                                style={{ wordBreak: 'break-word' }}
+                              >
+                                {expectedText}
+                              </Text>
+                            </Group>
+                          )}
+                        </>
+                      )}
+                    </Box>
                   </Box>
                 );
               })}

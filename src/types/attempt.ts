@@ -2,7 +2,10 @@ import type { Question, Quiz } from './quiz';
 
 type QuizAttempt = Omit<Quiz, 'isPublished' | 'createdAt'>;
 
-type QuestionAttempt = Omit<Question, 'correctAnswer'>;
+type DistributiveOmit<T, K extends PropertyKey> = T extends unknown
+  ? Omit<T, K>
+  : never;
+export type QuestionAttempt = DistributiveOmit<Question, 'correctAnswer'>;
 
 export type Attempt = {
   id: number;
