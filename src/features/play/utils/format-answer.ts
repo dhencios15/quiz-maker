@@ -28,7 +28,16 @@ export function formatExpectedAnswer(
   if (expected === undefined || question.type === 'code') return null;
 
   if (question.type === 'mcq') {
-    const idx = parseInt(expected, 10);
+    let idx = parseInt(expected, 10);
+    
+    if (isNaN(idx)) {
+      idx = question.options.findIndex((opt) => opt === expected);
+    }
+    
+    if (idx === -1) {
+      return expected;
+    }
+
     const label = OPTION_LABELS[idx] ?? String(idx + 1);
     const text = question.options[idx] ?? expected;
     return `${label}. ${text}`;
